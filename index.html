@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verb To Be Practice</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #cfe9ff;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h1, h2, .intro {
+    text-align: center;
+}
+
+h2 {
+    margin-top: 30px;
+    color: #2b7cff;
+}
+
+.question {
+    margin-bottom: 20px;
+    padding: 10px 0;
+}
+
+select {
+    padding: 5px;
+    margin-left: 5px;
+}
+
+.correct {
+    color: green;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.incorrect {
+    color: red;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+button {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: #2b7cff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1f5edb;
+}
+
+#result {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Verb To Be Practice</h1>
+
+<div class="intro">
+<p>Olá, students! 👋</p>
+<p>Olá, Mr. YGS 😎</p>
+<p>Hoje temos um site do Verb To Be pronto. Vamos praticar!</p>
+</div>
+
+<div id="quiz"></div>
+
+<button onclick="showResult()">Check Final Score</button>
+
+<div id="result"></div>
+
+<footer>
+<p>Site feito pelo Mr. YGS ✨</p>
+</footer>
+
+</div>
+
+<script>
+const sections = [
+{
+  title: "Affirmative Form",
+  questions: [
+    { text: "I ___ ready for the lesson.", options: ["am","is","are"], answer: "am" },
+    { text: "The teacher ___ in the classroom.", options: ["am","is","are"], answer: "is" },
+    { text: "They ___ very excited today.", options: ["am","is","are"], answer: "are" },
+    { text: "My sister ___ at home.", options: ["am","is","are"], answer: "is" },
+    { text: "The students and the teacher ___ here.", options: ["am","is","are"], answer: "are" }
+  ]
+},
+{
+  title: "Negative Form",
+  questions: [
+    { text: "I ___ tired today.", options: ["'m not","isn't","aren't"], answer: "'m not" },
+    { text: "The dog ___ hungry.", options: ["'m not","isn't","aren't"], answer: "isn't" },
+    { text: "We ___ late.", options: ["'m not","isn't","aren't"], answer: "aren't" },
+    { text: "The books ___ on the table.", options: ["'m not","isn't","aren't"], answer: "aren't" },
+    { text: "My father ___ at work today.", options: ["'m not","isn't","aren't"], answer: "isn't" }
+  ]
+},
+{
+  title: "Interrogative Form",
+  questions: [
+    { text: "___ you ready?", options: ["Am","Is","Are"], answer: "Are" },
+    { text: "___ the teacher in the office?", options: ["Am","Is","Are"], answer: "Is" },
+    { text: "___ they your friends?", options: ["Am","Is","Are"], answer: "Are" },
+    { text: "___ the car new?", options: ["Am","Is","Are"], answer: "Is" },
+    { text: "___ Maria and Ana at school?", options: ["Am","Is","Are"], answer: "Are" }
+  ]
+},
+{
+  title: "Interro-Negative Form",
+  questions: [
+    { text: "___ you ready?", options: ["Aren't","Isn't"], answer: "Aren't" },
+    { text: "___ he your brother?", options: ["Aren't","Isn't"], answer: "Isn't" },
+    { text: "___ the students in class?", options: ["Aren't","Isn't"], answer: "Aren't" },
+    { text: "___ it cold today?", options: ["Aren't","Isn't"], answer: "Isn't" },
+    { text: "___ we prepared for the test?", options: ["Aren't","Isn't"], answer: "Aren't" }
+  ]
+}
+];
+
+let score = 0;
+let answered = 0;
+const quizDiv = document.getElementById("quiz");
+
+sections.forEach(section => {
+    const h2 = document.createElement("h2");
+    h2.textContent = section.title;
+    quizDiv.appendChild(h2);
+
+    section.questions.forEach((q, index) => {
+        const div = document.createElement("div");
+        div.classList.add("question");
+
+        const label = document.createElement("span");
+        label.textContent = q.text;
+
+        const select = document.createElement("select");
+        const defaultOption = document.createElement("option");
+        defaultOption.text = "Select";
+        defaultOption.value = "";
+        select.appendChild(defaultOption);
+
+        q.options.forEach(option => {
+            const opt = document.createElement("option");
+            opt.value = option;
+            opt.text = option;
+            select.appendChild(opt);
+        });
+
+        const feedback = document.createElement("span");
+
+        select.addEventListener("change", function() {
+            if (select.value === "") return;
+            select.disabled = true;
+            answered++;
+
+            if (select.value === q.answer) {
+                feedback.textContent = " ✔ Correct";
+                feedback.className = "correct";
+                score++;
+            } else {
+                feedback.textContent = " ✖ Incorrect";
+                feedback.className = "incorrect";
+            }
+        });
+
+        div.appendChild(label);
+        div.appendChild(select);
+        div.appendChild(feedback);
+        quizDiv.appendChild(div);
+    });
+});
+
+function showResult() {
+    if (answered < 20) {
+        alert("Please answer all questions first!");
+        return;
+    }
+
+    let percentage = Math.round((score / 20) * 100);
+    let message = "";
+
+    if (percentage >= 90) message = "🌟 Master of To Be!";
+    else if (percentage >= 70) message = "💪 Very Good!";
+    else if (percentage >= 50) message = "👍 Keep Improving!";
+    else message = "🔥 Practice More!";
+
+    document.getElementById("result").innerHTML =
+        `<p><strong>Score:</strong> ${score}/20</p>
+         <p><strong>Percentage:</strong> ${percentage}%</p>
+         <p>${message}</p>`;
+}
+</script>
+
+</body>
+</html>
